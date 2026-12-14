@@ -36,6 +36,7 @@ jobs:
         run: |
           python3 - <<'PY'
           from pathlib import Path
+          import re
           root = Path("site")
           config = root / "vite.config.ts"
           text = config.read_text()
@@ -45,7 +46,7 @@ jobs:
               for file in folder.rglob("*"):
                   if file.suffix in {".ts", ".tsx", ".js", ".jsx"}:
                       content = file.read_text()
-                      content = content.replace("/src/assets/", "/lifelink-live/src/assets/")
+                      content = re.sub(r'src=`([^`]+)`', r'src={`\\1`}', content)
                       file.write_text(content)
           PY
 
