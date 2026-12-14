@@ -46,7 +46,7 @@ jobs:
               for file in folder.rglob("*"):
                   if file.suffix in {".ts", ".tsx", ".js", ".jsx"}:
                       content = file.read_text()
-                      content = re.sub(r'src=`([^`]+)`', r'src={`\\1`}', content)
+                      content = re.sub(r'src=`([^`]+)`', r'src={`\1`}', content)
                       file.write_text(content)
           PY
 
